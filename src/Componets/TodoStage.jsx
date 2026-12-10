@@ -10,16 +10,15 @@ export default function TodoStage({ state, data }) {
     return (
 
         // stage craetion
-        <div className="h-32 rounded bg-cyan-100">
-            <h2>{state.toUpperCase()}</h2>
+        <div className="h-auto p-5 rounded bg-cyan-100 ">
+            <h2 className='bg-green-200 text-center font-bold text-2xl p-5 m-5'>{state.toUpperCase()}</h2>
             {/* Todo task card creation  */}
+           <div className='flex flex-wrap gap-5'>
             {
-
                 data.map((todo) => todo.status === state ? <TaskCards todo={todo} /> : <></>)
-
-
             }
 
+</div>
         </div>
 
 
