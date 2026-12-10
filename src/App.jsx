@@ -1,13 +1,15 @@
+import { useContext } from 'react'
 import './App.css'
+import TodoMainPage from './Pages/TodoMainPage'
+import { todoContext } from './contextApi/ContextAPI'
 
 function App() {
 
+
+
   return (
     <>
-    <h1>Welcome to kanban dashboard</h1>
-      <h1 class="text-3xl font-bold underline">
-    tailwind css is installed
-  </h1>
+        <TodoMainPage />
     </>
   )
 }
