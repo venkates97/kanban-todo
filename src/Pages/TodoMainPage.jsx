@@ -1,125 +1,69 @@
-import React from 'react'
+import React, { useContext, useEffect } from 'react'
 import HeaderCard from '../Componets/HeaderCard'
 import TodoStage from '../Componets/TodoStage'
+import { todoContext } from '../contextApi/ContextAPI';
+import AddTaskButton from '../Componets/AddTaskButton';
 
 export default function TodoMainPage() {
 
-  const state = ["new", "In Progress", "Done"]
+  // const state = ["new", "In Progress", "Done"]
 
-       const testdata = [
-          {
-      id: 1,
-      taskName: "Setup Vite + React project",
-      description: "Initialize the frontend repository with Tailwind CSS and Flowbite React.",
-      status: "Done"
-    },
-    {
-      id: 2,
-      taskName: "Configure React Router",
-      description: "Add BrowserRouter and define routes for login, dashboard, and products.",
-      status: "Done"
-    },
-    {
-      id: 3,
-      taskName: "Build authentication state",
-      description: "Store JWT token in localStorage and attach headers for API calls.",
-      status: "In Progress"
-    },
-    {
-      id: 4,
-      taskName: "Design database schema",
-      description: "Create normalized tables for users, products, orders, and categories.",
-      status: "Done"
-    },
-    {
-      id: 5,
-      taskName: "Create product listing page",
-      description: "Fetch product records from the backend API and render them in a responsive grid.",
-      status: "In Progress"
-    },
-    {
-      id: 6,
-      taskName: "Implement Edit Product form",
-      description: "Allow admins to update product price, stock quantity, and description.",
-      status: "new"
-    },
-    {
-      id: 7,
-      taskName: "Add password hashing",
-      description: "Integrate bcrypt in Node.js registration and login endpoints.",
-      status: "Done"
-    },
-    {
-      id: 8,
-      taskName: "Build search and filter bar",
-      description: "Filter tasks and products dynamically by keyword and status.",
-      status: "new"
-    },
-    {
-      id: 9,
-      taskName: "Configure CORS policy",
-      description: "Allow frontend origin requests to communicate with the Express server.",
-      status: "Done"
-    },
-    {
-      id: 10,
-      taskName: "Create user profile view",
-      description: "Display logged-in user account details and recent activity logs.",
-      status: "new"
-    },
-    {
-      id: 11,
-      taskName: "Write API error middleware",
-      description: "Centralize HTTP status codes and clean JSON error responses on the backend.",
-      status: "In Progress"
-    },
-    {
-      id: 12,
-      taskName: "Add pagination controls",
-      description: "Paginate large datasets into pages of 10 items per view.",
-      status: "new"
-    },
-    {
-      id: 13,
-      taskName: "Set up AWS EC2 instance",
-      description: "Provision server environment and configure security group firewall rules.",
-      status: "In Progress"
-    },
-    {
-      id: 14,
-      taskName: "Add delete confirmation modal",
-      description: "Prompt users before permanently removing records from the database.",
-      status: "new"
-    },
-    {
-      id: 15,
-      taskName: "Write project README",
-      description: "Document environment variables, setup steps, and API endpoint usage.",
-      status: "new"
-    }
-  ];
+  const { state } = useContext(todoContext);
+  const { data } = useContext(todoContext);
+  const { setLocalStrorage } = useContext(todoContext);
+  const { getlocalData } = useContext(todoContext);
+
+  // Save data to local strorage
+// setLocalStrorage()
+
+// Used to get data from local strorgae
+useEffect(() => {
+    // console.log("useEffect is completed");
 
 
+  getlocalData();
+  
+
+}, [])
 
 
-
+      // console.log("data:",data)
   return (
-    <div>
+    <div className='h-[98%]'>
       {/* Get Header Component */}
       <HeaderCard />
 
-{/* Task Stage Coulum will be create based on state counts */}
-      <div className="bg-fuchsia-100 p-5 h-full grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-8">
+      {/* Task Stage Coulum will be create based on state counts */}
+      <div className='bg-fuchsia-100 h-full w-full'>
+
+        {/* if Todo data is not there Ask user to create one 
+            if there is a data it will push to create status coilum first
+            */}
+
         {
-          state.map((element) => {
-            return <TodoStage state={element} data={testdata} />
-          })
+          !data?
+            <div className='w-full h-100 flex justify-center items-center flex-col gap-5'>
+              <h1 className='text-3xl'>Create new task to display</h1>
+              <AddTaskButton/>
+            </div>
+            :
+            <div className=" p-5 h-full grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-8">
+              {
+                state.map((element) => {
+                  const count = 1;
+                  return <TodoStage key={`${count}-${element}`} state={element} data ={data} />
+                })
+              }
+
+            </div>
         }
 
+
+
       </div>
-{
-  // todoData.filter()
-}
+      {
+        // todoData.filter()
+      }
 
 
 

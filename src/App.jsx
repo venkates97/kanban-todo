@@ -9,6 +9,7 @@ function App() {
 
   return (
     <>
+    {/* Todo Application front Page (Home Page) */}
         <TodoMainPage />
     </>
   )
