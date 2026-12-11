@@ -3,15 +3,15 @@ import { todoContext } from '../contextApi/ContextAPI'
 
 function AddTaskButton({todoData}) {
 
-const {setSingleTodoItem,getlocalData ,id_counter, setid_counter} = useContext(todoContext)
+const {setSingleTodoItem,getlocalData ,id_counter, setid_counter,setIDinlocalStrorage} = useContext(todoContext)
 
     const formElement = document.querySelector("dialog")
 
     const [addTaskForm, setAddTaskForm] = useState(false)
     const [errorMessage, seterrorMessage] = useState(false)
     const [formData, setformData] = useState({
-        taskName: null,
-        description:null,
+        taskName: "",
+        description:"",
         status: "new",
         // id:Number
     })
@@ -52,7 +52,6 @@ console.log(name,value);
             ...formData,
             id:id_counter
         }
-        setid_counter(id_counter+1)
         setSingleTodoItem(coltdata);
         setformData({
         taskName: "",
@@ -60,9 +59,10 @@ console.log(name,value);
         status: "new",
         id:Number
     })
-
+      
+setIDinlocalStrorage()
     formElement.close()
-
+return console.log("sucessfully task submited")
     }
 
 
@@ -73,7 +73,8 @@ console.log(name,value);
                 border border-indigo-600 bg-indigo-600 px-10 py-3 
                 text-lg  font-bold text-white shadow-sm transition-colors 
                 hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-indigo-200 
-                focus-visible:outline-hidden"
+                focus-visible:outline-hidden
+                "
                 onClick={handleAddtaskbutton}
             >
                 Add Task

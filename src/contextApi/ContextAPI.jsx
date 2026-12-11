@@ -15,16 +15,38 @@ export default function ContextAPI({ children }) {
 
   const setLocalStrorage = () => {
     localStorage.setItem("task_Details", JSON.stringify(data));
-    console.log("sucessfully set")
+    
+    return console.log("sucessfully set")
   }
+
+  const setIDinlocalStrorage = ()=>{
+    localStorage.setItem("idCounter", id_counter+1);
+    setid_counter(id_counter+1)
+
+    console.log("sucessfully saveed in local strorage")
+  } 
+  
+  const getIDinlocalStrorage = ()=>{
+    const Updated_id = localStorage.getItem("idCounter");
+
+    !Updated_id? setid_counter(0):setid_counter(updateCard)
+    
+
+
+    console.log("sucessfully get id from local strorage", Updated_id)
+  }
+
+  
 
   const getlocalData = () => {
     const todoList = localStorage.getItem("task_Details")
+        const idCounter = localStorage.getItem("id_counter")
 
-    // console.log(JSON.parse(todoList))
+
     setdata(JSON.parse(todoList))
     // console.log(data)
 
+    getIDinlocalStrorage()
     return console.log("Sucessfullly fecth local strorage");
 
   }
@@ -68,6 +90,12 @@ export default function ContextAPI({ children }) {
   const updateCard =(updateCard)=>{
     console.log("updateCard: ",updateCard)
 
+    if(!updateCard.id){
+      setLocalStrorage();
+      return null;
+      
+    }
+
     data.map((task)=>{
       if (task.id == updateCard.id){
             console.log("db card: ",task)
@@ -85,6 +113,7 @@ export default function ContextAPI({ children }) {
   return (
     <todoContext.Provider value={{ state, data, 
     setLocalStrorage, getlocalData, setSingleTodoItem ,
+    setIDinlocalStrorage,getIDinlocalStrorage,
     id_counter, setid_counter,
     deleteCard,updateCard}}>
       {children}

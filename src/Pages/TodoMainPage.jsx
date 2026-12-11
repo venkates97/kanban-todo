@@ -10,7 +10,7 @@ export default function TodoMainPage() {
 
   const { state } = useContext(todoContext);
   const { data } = useContext(todoContext);
-  const { setLocalStrorage } = useContext(todoContext);
+  const { setLocalStrorage ,getIDinlocalStrorage} = useContext(todoContext);
   const { getlocalData } = useContext(todoContext);
 
   // Save data to local strorage
@@ -22,6 +22,7 @@ useEffect(() => {
 
 
   getlocalData();
+  getIDinlocalStrorage()
   
 
 }, [])
@@ -34,7 +35,7 @@ useEffect(() => {
       <HeaderCard />
 
       {/* Task Stage Coulum will be create based on state counts */}
-      <div className='bg-fuchsia-100 h-full w-full'>
+      <div className='bg-black h-full w-full'>
 
         {/* if Todo data is not there Ask user to create one 
             if there is a data it will push to create status coilum first
@@ -43,7 +44,7 @@ useEffect(() => {
         {
           !data?
             <div className='w-full h-100 flex justify-center items-center flex-col gap-5'>
-              <h1 className='text-3xl'>Create new task to display</h1>
+              <h1 className='text-3xl text-white'>Create new task to display</h1>
               <AddTaskButton/>
             </div>
             :
