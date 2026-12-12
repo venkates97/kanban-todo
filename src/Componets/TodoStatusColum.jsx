@@ -8,10 +8,10 @@ export default function TodoStage({ state ,data}) {
 const {deleteCard} = useContext(todoContext)
   
 const handleDelete = (id) => {
-    // console.log("delete id: ",id)
+    console.log("delete id: ",id)
 
-    // // it will delete on context APi
-    // deleteCard(id)
+    // it will delete on context APi
+    deleteCard(id)
   }
     
     return (

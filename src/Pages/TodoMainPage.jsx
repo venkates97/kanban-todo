@@ -1,6 +1,6 @@
 import React, { use, useContext, useEffect } from 'react'
 import HeaderCard from '../Componets/HeaderCard'
-import TodoStage from '../Componets/TodoStage'
+import TodoStage from '../Componets/TodoStatusColum'
 import { todoContext } from '../contextApi/ContextAPI';
 import AddTaskButton from '../Componets/AddTaskButton';
 import TaskForm from '../form/TaskForm';

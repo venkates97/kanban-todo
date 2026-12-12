@@ -5,6 +5,7 @@ export const todoContext = createContext();
 export default function ContextAPI({ children }) {
 
   const state = ["new", "In Progress", "Done"]
+  let totalID = 0;
   const [id_counter, setid_counter] = useState(0);
   const [data, setdata] = useState([{
     description: "",
@@ -17,19 +18,27 @@ export default function ContextAPI({ children }) {
 
 
   const setLocalStrorage = (formData) => {
-    const updatedIdCount = formData.at(-1).id
-    localStorage.setItem("task_Details", JSON.stringify(formData));
-    localStorage.setItem("idCount", updatedIdCount);
-    setid_counter (updatedIdCount)
+    let updatedIdCount
+    try {
+      updatedIdCount = formData.at(-1).id
+      localStorage.setItem("task_Details", JSON.stringify(formData));
+      localStorage.setItem("idCount", updatedIdCount);
+      localStorage.setItem("totalID", updatedIdCount + totalID);
+      setid_counter(updatedIdCount)
+    } catch (error) {
+      console.log("Invalid SetLocalStroage Function Call. Please check requested function. Error:", error)
+    }
+
     console.log("updatedIdCount: ", updatedIdCount)
     console.log("sucessfully set")
   }
 
-  const getLocalStroageData=()=>{
-  const localData = localStorage.getItem("task_Details")
-    console.log("localData:", JSON.parse(localData));
+  const getLocalStroageData = () => {
+    const localData = localStorage.getItem("task_Details")
     setdata(JSON.parse(localData))
     const idCounter = localStorage.getItem("idCount")
+    totalID = localStorage.getItem("totalID")
+    console.log("localData:", JSON.parse(localData));
     console.log("localData id Counter:", typeof (idCounter));
     setid_counter(parseInt(idCounter))
 
@@ -71,7 +80,7 @@ export default function ContextAPI({ children }) {
     const filterData = data.filter((task) => task.id != id)
 
     setdata(filterData);
-    setLocalStrorage();
+    setLocalStrorage(filterData);
 
     // window.alert("Sucessfully deleted")
 
