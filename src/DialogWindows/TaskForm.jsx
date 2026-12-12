@@ -1,64 +1,37 @@
 import React, { useContext, useEffect, useState } from 'react'
 import { todoContext } from '../contextApi/ContextAPI';
-import { closeForm } from '../formFunction/closeForm';
-import { submitForm } from '../formFunction/submitForm';
+import { closeForm } from '../formFunction/closeTaskFormDialouge';
+import { submitForm } from '../formFunction/submitTaskForm';
 import { validateTaskName } from '../Validation/formValidation';
 
-function TaskForm({  }) {
+function TaskForm({ }) {
 
     //  useContext will help to get required data and functions from contextApI
-    const { setLocalStrorage, data, setdata,id_counter, setid_counter} = useContext(todoContext)
-
-    // useState which is helps to get the form live Inputs
-    const [formData, setformData] = useState({
+    const { setLocalStrorage, data, setdata, id_counter, setid_counter } = useContext(todoContext)
+    const [errorMessage, seterrorMessage] = useState(false)         // useStage for show Error Message controller tonggle
+    const [formData, setformData] = useState({                      // useState which is helps to get the form live Inputs
         taskName: "",
         description: "",
         status: "new",
+        Priorty:"Low"
         // id: count
     })
-    const [errorMessage, seterrorMessage] = useState(false)
-
-    // Get the Current length of the task list for provide it to new task ID
-    // let currentIdCount
-    // const [count, setcount] = useState(1)
-
-    // console.log("data",data)
-    //handle the error while get the current length of the  task list
-    // if (!data) setcount (1)                //if task list is not there set 1 as id
-    // else {
-    //     try {
-    //         setcount (data.length +1)     // if we had task list try to capture from there
-    //     } catch (error) {
-    //         console.log("Unable to get Task List Lenght so set from defautl vaule")
-    //         setcount (10001)               //if any errors appear while get task list/ ID set it from random numbers
-    //     }
-    // }
 
 
 
-
-    // This Fuction will handle the form submission
-    const handleFormSubmit = (e) => {
-        e.preventDefault()
-        if(!validateTaskName(formData)){
+    const handleFormSubmit = (e) => {                               // This Fuction will handle the form submission
+        e.preventDefault()                                          //prevent form from closing
+        if (!validateTaskName(formData)) {                          //Validate the Task Name/Title should be there
             seterrorMessage(true)
-            return console.log("Please enter Toda task title")
+            return console.log("Please enter Toda task title")      // return if there is no text is provided
         }
-            seterrorMessage(false)
+        seterrorMessage(false)
 
-        
-        const handlereturn = submitForm(formData, data, setdata, setLocalStrorage,id_counter, setid_counter);
-
+        //After validations Form will be submitted
+        const handlereturn = submitForm(formData, data, setdata, setLocalStrorage, id_counter, setid_counter);
         console.log("Submission is process is ended", handlereturn);
-
-
-        handleClose();
+        handleClose(); //Close the Form after submisstion and stored in local storage and updated Context api
     }
-
-
-
-
-
 
 
     // This Function will track and save the form inputs to local useState
@@ -67,15 +40,11 @@ function TaskForm({  }) {
         setformData({                                     // Save the live change to the form
             ...formData, [name]: value
         })
-
-        console.log(name, value);
-
-
     }
 
     // This Fuction Will Close the form 
     const handleClose = () => {
-        closeForm()                 //use Close form function to perform it
+        closeForm("addTaskWindow")                 //use Close form function to perform it
     }
 
     return (
@@ -84,7 +53,7 @@ function TaskForm({  }) {
                 closedby="any"
                 aria-labelledby="modalTitle"
                 aria-describedby="modalDescription"
-                id="addTask"
+                id="addTaskWindow"
                 className="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl bg-white p-6 shadow-xl backdrop:bg-black/50"
             >
                 <form method="dialog">
@@ -159,17 +128,35 @@ function TaskForm({  }) {
                         <div>
                             <label htmlFor="invite-role" className="block text-lg font-medium text-gray-900">Status</label>
                             <select
-                                id="invite-role"
+                                id="task_Status"
                                 name='status'
                                 className="mt-1.5 block w-full rounded-lg border-gray-300 text-lg text-gray-900 shadow-xs focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
                                 onChange={handleChangeInput}
-                                value={formData.status}
+                                // value={formData.status}
 
                             >
-                                <option value="new">New</option>
-                                <option value="In Progress">In Progress</option>
+                                <option value="new" defaultValue>New</option>
+                                <option value="In Progress" >In Progress</option>
                                 <option value="Done">Done</option>
                             </select>
+
+                             <label htmlFor="invite-role" className="block text-lg font-medium text-gray-900">Status</label>
+                            <select
+                                id="task_Priorty"
+                                name='Priorty'
+                                className="mt-1.5 block w-full rounded-lg border-gray-300 text-lg text-gray-900 shadow-xs focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                                onChange={handleChangeInput}
+                                // value={formData.status}
+
+                            >
+                                <option value="Low" defaultValue>Low</option>
+                                <option value="Medium" >Medium</option>
+                                <option value="High">High</option>
+                            </select>
+
+
+
+
                         </div>
                     </div>
                     <div className="mt-6 flex justify-end gap-3">

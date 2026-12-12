@@ -3,18 +3,24 @@ import HeaderCard from '../Componets/HeaderCard'
 import TodoStage from '../Componets/TodoStatusColum'
 import { todoContext } from '../contextApi/ContextAPI';
 import AddTaskButton from '../Componets/AddTaskButton';
-import TaskForm from '../form/TaskForm';
+import TaskForm from '../DialogWindows/TaskForm';
+import LastElementDeletion from '../DialogWindows/LastElementDeletion';
 
 export default function TodoMainPage() {
 
 
-  const { state, data, setdata, setid_counter ,getLocalStroageData} = useContext(todoContext);
+  const { state, data, setdata,
+    getLocalStroageData, clearLocalStorage,
+    updateCard } = useContext(todoContext);
 
   console.log("this is task list data from Todo Mainpage \n", data)
 
   // Used to get data from local strorgae
 
-
+  const handleSaveTodoTask = (todoTask) => {
+    updateCard(todoTask);
+    getLocalStroageData();
+  }
 
   console.log("data:", data)
 
@@ -32,9 +38,9 @@ export default function TodoMainPage() {
   return (
     <div className='h-[98%]'>
 
-
-      <TaskForm data={data} setdata={setdata} />
       {/* DIALOG Tag element which have the add Task Form */}
+      <TaskForm data={data} setdata={setdata} />
+      <LastElementDeletion clearLocalStorage={clearLocalStorage} />
 
       <HeaderCard />  {/* Get Header Component  Which Contains the Heading text and Add button*/}
 
@@ -54,11 +60,22 @@ export default function TodoMainPage() {
               <AddTaskButton />
             </div>
             :
-            <div className=" p-5 h-full grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-8">
+            <div className=" 
+            p-5 h-full grid  gap-4 
+            xs:grid-cols-1
+            sm:grid-cols-3
+            md:grid-cols-3
+            lg:grid-cols-3 
+            xl:grid-cols-3
+            ">
               {
                 state.map((element) => {
                   const count = 1;
-                  return <TodoStage key={`${count}-${element}`} state={element} data={data} />
+                  return <TodoStage
+                    key={`${count}-${element}`} state={element}
+                    data={data}
+                    handleSaveTodoTask={handleSaveTodoTask}
+                  />
                 })
               }
 

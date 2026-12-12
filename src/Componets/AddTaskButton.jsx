@@ -1,14 +1,13 @@
 import React from 'react'
-import TaskForm from '../form/TaskForm'
-import { showForm } from '../formFunction/showTaskForm'
+import { showForm } from '../formFunction/showFormDialoge'
+import TaskForm from '../DialogWindows/TaskForm';
 
 function AddTaskButton() {
 
   const handleClick =()=>{
 
-        showForm();
-return <TaskForm />
-    
+        showForm("addTaskWindow");
+// return <TaskForm />
   }
 
   return (

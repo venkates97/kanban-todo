@@ -11,7 +11,8 @@ export default function ContextAPI({ children }) {
     description: "",
     status: "",
     taskName: "",
-    id: 0
+    id: 0,
+    Priorty:""
   }])
 
 
@@ -44,36 +45,6 @@ export default function ContextAPI({ children }) {
 
   }
 
-  // const setSingleTodoItem = (taskDetails) => {
-  //   let updatedData = []
-  //   console.log("data:",data)
-
-  //   updatedData = [
-  //     ...data, taskDetails]
-
-  // if (data.length <= 1) {
-  //       console.log("i am in true api", taskDetails)
-
-  //   updatedData = [
-  //     {
-  //       ...taskDetails
-  //     }]
-  // } else {
-  //             console.log("i am in false api", taskDetails)
-
-  //   updatedData = [
-  //     ...data,
-  //     {
-  //       ...taskDetails
-  //     }]
-  // }
-  //   console.log("data:", data)
-  //   console.log("Updated Data:", updatedData)
-  //   setdata(updatedData)
-  //   localStorage.setItem("task_Details", JSON.stringify(updatedData))
-  //   return updatedData
-  // }
-
   const deleteCard = (id) => {
     console.log("indelete cards")
 
@@ -94,13 +65,18 @@ export default function ContextAPI({ children }) {
         console.log("db card: ", task)
         task.taskName = updateCard.taskName
         task.description = updateCard.description
-
-
+        task.Priorty = updateCard.Priorty
+        task.status = updateCard.status
       }
     })
 
-    setLocalStrorage();
+    setLocalStrorage(data);
 
+  }
+
+  const clearLocalStorage = () => {
+    localStorage.clear()
+    console.log("All Task are cleared Successfuly and deleted in Local Storage")
   }
 
   return (
@@ -111,7 +87,8 @@ export default function ContextAPI({ children }) {
       getLocalStroageData,
       // setSingleTodoItem,
       id_counter, setid_counter,
-      deleteCard, updateCard
+      deleteCard, updateCard,
+      clearLocalStorage
     }}>
       {children}
     </todoContext.Provider>
