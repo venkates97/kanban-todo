@@ -1,10 +1,18 @@
 import React, { useContext, useState } from 'react'
 // import { todoContext } from '../contextApi/ContextAPI'
 import TaskCards from './TaskCards';
+import { todoContext } from '../contextApi/ContextAPI';
 
 export default function TodoStage({ state ,data}) {
 
-  // console.log("testing data: ",data)
+const {deleteCard} = useContext(todoContext)
+  
+const handleDelete = (id) => {
+    // console.log("delete id: ",id)
+
+    // // it will delete on context APi
+    // deleteCard(id)
+  }
     
     return (
 
@@ -15,7 +23,7 @@ export default function TodoStage({ state ,data}) {
             <div className='flex flex-wrap gap-5'>
                 {
                     data.map((todo) => todo.status === state ? 
-                    <TaskCards key={`${todo.id +100000}`} todo={todo} /> : null)
+                    <TaskCards key={todo.id} todo={todo} handleDelete ={handleDelete} /> : null)
                 }
 
             </div>

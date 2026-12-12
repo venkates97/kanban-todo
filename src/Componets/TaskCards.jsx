@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { useContext } from 'react'
 import { todoContext } from '../contextApi/ContextAPI'
 
-export default function TaskCards({ todo }) {
+export default function TaskCards({ todo,handleDelete }) {
 
   const { deleteCard, getlocalData, setLocalStrorage, updateCard } = useContext(todoContext)
   const [isEdit, setIsEdit] = useState(false)
@@ -11,12 +11,12 @@ export default function TaskCards({ todo }) {
   // console.log("toto Task: ", todoTask);
 
 
-  const handleDelete = (event) => {
-    console.log(todo.id)
+  // const handleDelete = (event) => {
+  //   console.log(todo.id)
 
-    // it will delete on context APi
-    deleteCard(todo.id)
-  }
+  //   // it will delete on context APi
+  //   deleteCard(todo.id)
+  // }
 
   const onChangeText = (e) => {
     const { name, value } = e.target
@@ -63,7 +63,7 @@ export default function TaskCards({ todo }) {
           <a
             className="inline-flex items-center justify-center rounded-full border border-indigo-600 bg-indigo-600 p-1 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-hidden"
          
-            onClick={handleDelete}
+            onClick={handleDelete(todoTask.id)}
           >
             X
           </a>
