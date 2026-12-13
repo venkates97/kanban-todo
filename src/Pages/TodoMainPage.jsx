@@ -5,6 +5,7 @@ import AddTaskButton from '../Componets/AddTaskButton';
 import TaskForm from '../DialogWindows/TaskForm';
 import LastElementDeletion from '../DialogWindows/LastElementDeletion';
 import TodoStatusColum from '../Componets/TodoStatusColum';
+import { DragDropProvider } from '@dnd-kit/react';
 
 export default function TodoMainPage() {
 
@@ -70,7 +71,7 @@ export default function TodoMainPage() {
             xl:grid-cols-3
             ">
 
-              
+              <DragDropProvider>
 
               {/* Createing Todo Status Coloums */}
               {
@@ -83,6 +84,8 @@ export default function TodoMainPage() {
                   />
                 })
               }
+              
+              </DragDropProvider>
 
             </div>
         }

@@ -1,5 +1,4 @@
 import React, { useContext, useState } from 'react'
-// import { todoContext } from '../contextApi/ContextAPI'
 import TaskCards from './TaskCards';
 import { todoContext } from '../contextApi/ContextAPI';
 import LastElementDeletion from '../DialogWindows/LastElementDeletion';
@@ -44,6 +43,7 @@ export default function TodoStatusColum({ state, data, handleSaveTodoTask }) {
                 {
                     data.map((todo) => todo.status === state ?
                         <TaskCards key={todo.id} todo={todo}
+                            id={todo.id}
                             handleDelete={handleDelete}
                             handleSaveTodo={handleSaveTodo}
                         /> : null)

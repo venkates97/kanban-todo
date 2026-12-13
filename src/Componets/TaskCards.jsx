@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { useContext } from 'react'
 import { todoContext } from '../contextApi/ContextAPI'
+import { useDraggable } from '@dnd-kit/react'
 
 export default function TaskCards({ todo, handleDelete, handleSaveTodo }) {
 
@@ -8,7 +9,9 @@ export default function TaskCards({ todo, handleDelete, handleSaveTodo }) {
   const [isEdit, setIsEdit] = useState(false)
   const [todoTask, settodoTask] = useState(todo)
 
-  // console.log("toto Task: ", todoTask);
+  const {ref} = useDraggable({
+    id: todo.id,
+  })
 
 
   const handleDeleteFunction = () => {
@@ -57,10 +60,11 @@ export default function TaskCards({ todo, handleDelete, handleSaveTodo }) {
   }
 
   return (
-    <div className='w-full min-w-30
-    
+    <div 
+    ref={ref}
+    className='
+    w-full min-w-30
     sm:text
-    
     '>
 
       {/* Display TodoCards */}
