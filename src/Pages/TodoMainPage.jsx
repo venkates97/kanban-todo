@@ -1,10 +1,10 @@
 import React, { use, useContext, useEffect } from 'react'
 import HeaderCard from '../Componets/HeaderCard'
-import TodoStage from '../Componets/TodoStatusColum'
 import { todoContext } from '../contextApi/ContextAPI';
 import AddTaskButton from '../Componets/AddTaskButton';
 import TaskForm from '../DialogWindows/TaskForm';
 import LastElementDeletion from '../DialogWindows/LastElementDeletion';
+import TodoStatusColum from '../Componets/TodoStatusColum';
 
 export default function TodoMainPage() {
 
@@ -46,7 +46,8 @@ export default function TodoMainPage() {
 
 
       {/* Task Stage/Staus column will be create based on state/stautus counts */}
-      <div className='bg-fuchsia-100 h-full w-full'>
+      <div className=' h-full w-full'>
+        {/* bg-fuchsia-100 */}
 
         {/* if Todo data is not there Ask user to create one 
             if there is a data it will push to create task status coilum first
@@ -62,16 +63,20 @@ export default function TodoMainPage() {
             :
             <div className=" 
             p-5 h-full grid  gap-4 
-            xs:grid-cols-1
-            sm:grid-cols-3
-            md:grid-cols-3
+            xs:grid-cols-1 
+            sm:grid-cols-2 sm:text-sm
+            md:grid-cols-2 md:text-md
             lg:grid-cols-3 
             xl:grid-cols-3
             ">
+
+              
+
+              {/* Createing Todo Status Coloums */}
               {
                 state.map((element) => {
                   const count = 1;
-                  return <TodoStage
+                  return <TodoStatusColum
                     key={`${count}-${element}`} state={element}
                     data={data}
                     handleSaveTodoTask={handleSaveTodoTask}

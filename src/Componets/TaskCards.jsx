@@ -42,7 +42,7 @@ export default function TaskCards({ todo, handleDelete, handleSaveTodo }) {
     }
   }
 
-  const handleEditButton =()=>{
+  const handleEditButton = () => {
     setIsEdit(!isEdit)
   }
 
@@ -57,7 +57,11 @@ export default function TaskCards({ todo, handleDelete, handleSaveTodo }) {
   }
 
   return (
-    <div className='w-full min-w-58'>
+    <div className='w-full min-w-30
+    
+    sm:text
+    
+    '>
 
       {/* Display TodoCards */}
 
@@ -67,15 +71,20 @@ export default function TaskCards({ todo, handleDelete, handleSaveTodo }) {
       >
         <div className="bg-yellow-200 p-3 flex justify-between">
           <div className="flex items-center justify-between">
-            <strong className="text-md/none font-bold uppercase">{todoTask.taskName}</strong>
+            <strong className="font-bold uppercase">{todoTask.taskName}</strong>
 
 
           </div>
 
           {/* Delete Button */}
           <a
-            className="inline-flex items-center justify-center rounded-full border border-indigo-600 bg-indigo-600 p-1 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-hidden"
-
+            className="inline-flex items-center 
+            justify-center rounded-full border border-indigo-600 bg-indigo-600 p-1 
+            font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 
+            focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-hidden
+            px-2
+            "
+            
             onClick={handleDeleteFunction}
           >
             X
@@ -83,13 +92,13 @@ export default function TaskCards({ todo, handleDelete, handleSaveTodo }) {
 
         </div>
 
-        <div className={`${isEdit ? "bg-red-100" : null} border-t-2 border-black p-4 sm:p-6`}>
+        <div className={`${isEdit ? "bg-red-100" : null} border-t-2 border-black p-2`}>
 
           {
             isEdit ?
               <div>
 
-                <label htmlFor="title" className="block text-lg font-medium text-gray-900"
+                <label htmlFor="title" className="block  font-medium text-gray-900"
                 >Todo Taks Title</label>
 
                 <input
@@ -100,7 +109,7 @@ export default function TaskCards({ todo, handleDelete, handleSaveTodo }) {
                   onKeyDown={onKeyDownChange}
                   name="taskName"
                   className="
-                  mt-0.5 w-full h-auto border-orange-600 border-2 text-xl p-2 rounded  shadow-lg 
+                  mt-0.5 w-full h-auto border-orange-600 border-2  p-2 rounded  shadow-lg 
                   focus:shadow-orange-200 focus:outline-orange-400     
                   "
                 />
@@ -108,11 +117,11 @@ export default function TaskCards({ todo, handleDelete, handleSaveTodo }) {
               :
 
               <h3
-                className="text-lg font-semibold"
+                className=" font-semibold"
                 onClick={handleEdit}
                 name="taskName"
               >
-                <span className='text-yellow-700 text-lg font-bold'>Task Name: </span>
+                <span className='text-yellow-700  font-bold'>Task Name: </span>
                 {todoTask.taskName}
               </h3>
           }
@@ -120,13 +129,13 @@ export default function TaskCards({ todo, handleDelete, handleSaveTodo }) {
           {
             isEdit ?
               <div>
-                <label htmlFor="title" className="block text-lg font-medium text-gray-900"
+                <label htmlFor="title" className="block  font-medium text-gray-900"
                 >Status</label>
                 <select
                   id="task_Status"
                   name='status'
                   className="
-                                mt-0.5 w-full h-auto border-orange-600 border-2 text-xl p-2 rounded  shadow-lg 
+                                mt-0.5 w-full h-auto border-orange-600 border-2 p-2 rounded  shadow-lg 
                   focus:shadow-orange-200 focus:outline-orange-400 rounded-xl
                   "
                   onChange={onChangeText}
@@ -140,7 +149,7 @@ export default function TaskCards({ todo, handleDelete, handleSaveTodo }) {
               </div>
               :
               <p
-                className="mt-2 text-md text-pretty"
+                className="mt-2  text-pretty"
                 onClick={handleEdit}
                 name="Status"
               >
@@ -152,13 +161,13 @@ export default function TaskCards({ todo, handleDelete, handleSaveTodo }) {
           {
             isEdit ?
               <div>
-                <label htmlFor="title" className="block text-lg font-medium text-gray-900"
+                <label htmlFor="title" className="block  font-medium text-gray-900"
                 >Priorty</label>
                 <select
                   id="task_Priorty"
                   name='Priorty'
                   className="
-                                mt-0.5 w-full h-auto border-orange-600 border-2 text-xl p-2 rounded  shadow-lg 
+                                mt-0.5 w-full h-auto border-orange-600 border-2  p-2 rounded  shadow-lg 
                   focus:shadow-orange-200 focus:outline-orange-400 rounded-xl
                   "
                   onChange={onChangeText}
@@ -172,7 +181,7 @@ export default function TaskCards({ todo, handleDelete, handleSaveTodo }) {
               </div>
               :
               <p
-                className="mt-2 text-md text-pretty"
+                className="mt-2  text-pretty"
                 onClick={handleEdit}
                 name="description"
               >
@@ -183,7 +192,7 @@ export default function TaskCards({ todo, handleDelete, handleSaveTodo }) {
           {
             isEdit ?
               <div>
-                <label htmlFor="Description" className="block text-lg font-medium text-gray-900"
+                <label htmlFor="Description" className="block  font-medium text-gray-900"
                 >Description</label>
                 <textarea
                   type="text"
@@ -193,14 +202,14 @@ export default function TaskCards({ todo, handleDelete, handleSaveTodo }) {
                   onKeyDown={onKeyDownChange}
                   name="description"
                   className="
-                 mt-0.5 w-full h-30 border-orange-600 border-2 text-sm p-2 rounded  shadow-lg 
+                 mt-0.5 w-full h-30 border-orange-600 border-2  p-2 rounded  shadow-lg 
                   focus:shadow-orange-200 focus:outline-orange-400
                   "
                 />
               </div>
               :
               <p
-                className="mt-2 text-md text-pretty"
+                className="mt-2  text-pretty"
                 onClick={handleEdit}
                 name="description"
               >
@@ -217,7 +226,7 @@ export default function TaskCards({ todo, handleDelete, handleSaveTodo }) {
                   className="
               rounded-full border border-indigo-600 bg-indigo-600 px-6 
               py-2
-              text-sm font-semibold text-white shadow-sm transition-colors
+               font-semibold text-white shadow-sm transition-colors
               hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-indigo-200 
               focus-visible:outline-hidden"
                   onClick={handleSave}
@@ -229,7 +238,7 @@ export default function TaskCards({ todo, handleDelete, handleSaveTodo }) {
                   className=" 
                   rounded-full border border-red-600 bg-red-600 px-6 
                   py-2
-                  text-sm font-semibold text-white shadow-sm transition-colors hover:bg-red-700 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-hidden"
+                   font-semibold text-white shadow-sm transition-colors hover:bg-red-700 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-hidden"
 
                   onClick={handleCancelButton}
                 >
@@ -243,7 +252,7 @@ export default function TaskCards({ todo, handleDelete, handleSaveTodo }) {
                   className="
               rounded-full border border-indigo-600 bg-indigo-600 px-6 
               py-2
-              text-sm font-semibold text-white shadow-sm transition-colors
+              font-semibold text-white shadow-sm transition-colors
               hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-indigo-200 
               focus-visible:outline-hidden"
                   onClick={handleSave}

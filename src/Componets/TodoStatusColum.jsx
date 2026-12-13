@@ -5,9 +5,9 @@ import { todoContext } from '../contextApi/ContextAPI';
 import LastElementDeletion from '../DialogWindows/LastElementDeletion';
 import { showForm } from '../formFunction/showFormDialoge';
 
-export default function TodoStage({ state, data,handleSaveTodoTask }) {
+export default function TodoStatusColum({ state, data, handleSaveTodoTask }) {
 
-    const { deleteCard ,updateCard} = useContext(todoContext)
+    const { deleteCard, updateCard } = useContext(todoContext)
 
     const handleDelete = (id) => {
         console.log("delete id: ", id)
@@ -22,7 +22,7 @@ export default function TodoStage({ state, data,handleSaveTodoTask }) {
         }
     }
 
-    const handleSaveTodo =(todoTask)=>{
+    const handleSaveTodo = (todoTask) => {
         console.log("Parent Todo task Save")
         handleSaveTodoTask(todoTask)
         // updateCard(todoTask);
@@ -31,17 +31,21 @@ export default function TodoStage({ state, data,handleSaveTodoTask }) {
     return (
 
         // stage craetion
-        <div className="mt-0 pt-0 
-         rounded-xl border-2 border-green-600 shadow-md
-         shadow-green-300 h-auto p-5 rounded ">
-            <h2 className='text-green-600 text-shadow- text-shadow-sky-300 mt-0 max-w-full text-center font-bold text-2xl p-5 m-5'>{state.toUpperCase()}</h2>
+        <div className="
+            mt-0 pt-0 
+            rounded-xl border-2 border-green-600 shadow-md
+            shadow-green-300 h-auto p-5 rounded-full
+         
+         
+         ">
+            <h2 className='text-green-600 text-shadow- text-shadow-sky-300 mt-0 max-w-full text-center font-bold p-5 m-5'>{state.toUpperCase()}</h2>
             {/* Todo task card creation  */}
-            <div className='flex flex-wrap gap-5'>
+            <div className='grid grid-cols-2  gap-5'>
                 {
                     data.map((todo) => todo.status === state ?
-                        <TaskCards key={todo.id} todo={todo} 
-                        handleDelete={handleDelete} 
-                        handleSaveTodo={handleSaveTodo}
+                        <TaskCards key={todo.id} todo={todo}
+                            handleDelete={handleDelete}
+                            handleSaveTodo={handleSaveTodo}
                         /> : null)
                 }
 
