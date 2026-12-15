@@ -3,8 +3,17 @@ import TaskCards from './TaskCards';
 import { todoContext } from '../contextApi/ContextAPI';
 import LastElementDeletion from '../DialogWindows/LastElementDeletion';
 import { showForm } from '../formFunction/showFormDialoge';
+import { useDroppable } from '@dnd-kit/react';
+import { SortableContext, verticalListSortingStrategy, arrayMove } from '@dnd-kit/sortable';
+
 
 export default function TodoStatusColum({ state, data, handleSaveTodoTask }) {
+
+    console.log("state:", state);
+
+    const { ref } = useDroppable({
+        id: state,
+    })
 
     const { deleteCard, updateCard } = useContext(todoContext)
 
@@ -30,25 +39,27 @@ export default function TodoStatusColum({ state, data, handleSaveTodoTask }) {
     return (
 
         // stage craetion
-        <div className="
-            mt-0 pt-0 
-            rounded-xl border-2 border-green-600 shadow-md
-            shadow-green-300 h-auto p-5 rounded-full
-         
-         
+        <div
+            ref={ref}
+            className="
+        mt-0 pt-0 
+        rounded-xl border-2 border-green-600 shadow-md
+        shadow-green-300 h-auto p-5 rounded-full
+                  
          ">
             <h2 className='text-green-600 text-shadow- text-shadow-sky-300 mt-0 max-w-full text-center font-bold p-5 m-5'>{state.toUpperCase()}</h2>
             {/* Todo task card creation  */}
             <div className='grid grid-cols-2  gap-5'>
-                {
-                    data.map((todo) => todo.status === state ?
-                        <TaskCards key={todo.id} todo={todo}
-                            id={todo.id}
-                            handleDelete={handleDelete}
-                            handleSaveTodo={handleSaveTodo}
-                        /> : null)
-                }
-
+                <SortableContext items={data.map((t) => t.id)} strategy={verticalListSortingStrategy}>
+                    {
+                        data.map((todo) => todo.status === state ?
+                            <TaskCards key={todo.id} todo={todo}
+                                id={todo.id}
+                                handleDelete={handleDelete}
+                                handleSaveTodo={handleSaveTodo}
+                            /> : null)
+                    }
+                </SortableContext>
             </div>
         </div>
 

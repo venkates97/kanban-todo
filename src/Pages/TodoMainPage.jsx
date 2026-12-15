@@ -5,14 +5,22 @@ import AddTaskButton from '../Componets/AddTaskButton';
 import TaskForm from '../DialogWindows/TaskForm';
 import LastElementDeletion from '../DialogWindows/LastElementDeletion';
 import TodoStatusColum from '../Componets/TodoStatusColum';
-import { DragDropProvider } from '@dnd-kit/react';
-
+import { arrayMove } from '@dnd-kit/sortable';
+import { DndContext, closestCenter, PointerSensor, useSensor, useSensors, closestCorners } from '@dnd-kit/core';
 export default function TodoMainPage() {
 
 
   const { state, data, setdata,
-    getLocalStroageData, clearLocalStorage,
+    getLocalStroageData, clearLocalStorage, setLocalStrorage,
     updateCard } = useContext(todoContext);
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, {
+      activationConstraint: {
+        distance: 5, // 5px நகர்த்தினால் தான் டிராக் ஆகும், கிளிக் பட்டன்கள் வேலை செய்யும்
+      },
+    })
+  );
 
   console.log("this is task list data from Todo Mainpage \n", data)
 
@@ -24,6 +32,40 @@ export default function TodoMainPage() {
   }
 
   console.log("data:", data)
+
+  const handleDragEnd = (event) => {
+    const { active, over } = event;
+    if (!over || active.id === over.id) return;
+
+
+    // if (event.canceled) return;
+
+    console.log("Target: ", over)
+    console.log("source :", active.id)
+
+    let updatedData = data.map((task) => {
+      if (task.id == active.id) {
+        return { ...task, status: over.id }
+      } else {
+        return task
+      }
+    })
+
+    setdata(updatedData)
+    setLocalStrorage(updatedData);
+    console.log("targetTask: ", data);
+
+
+
+
+
+
+    setdata((items) => {
+      const oldIndex = items.findIndex((t) => t.id === active.id);
+      const newIndex = items.findIndex((t) => t.id === over.id);
+      return arrayMove(items, oldIndex, newIndex);
+    });
+  };
 
   useEffect(() => {
     // Helps data will collect from the local storage
@@ -71,21 +113,22 @@ export default function TodoMainPage() {
             xl:grid-cols-3
             ">
 
-              <DragDropProvider>
+              <DndContext sensors={sensors} collisionDetection={closestCorners} onDragEnd={handleDragEnd}>
 
-              {/* Createing Todo Status Coloums */}
-              {
-                state.map((element) => {
-                  const count = 1;
-                  return <TodoStatusColum
-                    key={`${count}-${element}`} state={element}
-                    data={data}
-                    handleSaveTodoTask={handleSaveTodoTask}
-                  />
-                })
-              }
-              
-              </DragDropProvider>
+                  {/* Createing Todo Status Coloums */}
+                  {
+                    state.map((element) => {
+                      const count = 1;
+                      return <TodoStatusColum
+                        key={`${count}-${element}`} state={element}
+                        data={data}
+                        handleSaveTodoTask={handleSaveTodoTask}
+                      />
+                    })
+                  }
+
+
+              </DndContext>
 
             </div>
         }
@@ -97,6 +140,6 @@ export default function TodoMainPage() {
 
 
 
-    </div>
+    </div >
   )
 }

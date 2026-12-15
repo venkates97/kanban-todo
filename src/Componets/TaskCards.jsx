@@ -2,16 +2,25 @@ import React, { useState } from 'react'
 import { useContext } from 'react'
 import { todoContext } from '../contextApi/ContextAPI'
 import { useDraggable } from '@dnd-kit/react'
+import { useSortable } from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
 
-export default function TaskCards({ todo, handleDelete, handleSaveTodo }) {
+export default function TaskCards({ todo, handleDelete, handleSaveTodo,index }) {
 
   const { deleteCard, getlocalData, setLocalStrorage, updateCard } = useContext(todoContext)
   const [isEdit, setIsEdit] = useState(false)
   const [todoTask, settodoTask] = useState(todo)
 
-  const {ref} = useDraggable({
+1
+  const { attributes, listeners, setNodeRef, transform, transition } = useSortable({
     id: todo.id,
-  })
+    index
+  });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+  };
 
 
   const handleDeleteFunction = () => {
@@ -54,14 +63,17 @@ export default function TaskCards({ todo, handleDelete, handleSaveTodo }) {
     console.log("Save based on Save button clicked")
     handleSaveTodo(todoTask)
   }
-
+1
   const handleCancelButton = () => {
     setIsEdit(!isEdit)
   }
 
   return (
     <div 
-    ref={ref}
+    ref={setNodeRef}
+    style={style}
+      {...attributes}
+      {...listeners}
     className='
     w-full min-w-30
     sm:text
