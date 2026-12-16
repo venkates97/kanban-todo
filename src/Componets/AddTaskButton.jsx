@@ -1,29 +1,17 @@
 import { showForm } from '../formFunction/showFormDialoge'
+import AddCircleSharpIcon from '@mui/icons-material/AddCircleSharp';
 
 function AddTaskButton() {
 
+  // When Add Task button clicked Show the New task form
   const handleClick =()=>{
-
-        showForm("addTaskWindow");
-// return <TaskForm />
+        showForm("addTaskWindow");   // This function will open the new task form
   }
 
   return (
     <>
-    <a
-      className="flex  items-center justify-between rounded-full 
-      border bg-indigo-700
-      text-lg  font-bold text-white shadow-sm transition-colors 
-      hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-indigo-200 
-      focus-visible:outline-hidden
-      p-8  h-10
-      "
-      onClick={handleClick}
-      >
-      Add Task
-      </a>
-
-    
+    {/* This will return Add Task button componet only  */}
+    <AddCircleSharpIcon style={{fontSize:"50px"}} color='primary' onClick={handleClick}/>
     </>
   )
 }

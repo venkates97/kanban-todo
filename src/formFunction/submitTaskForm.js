@@ -1,12 +1,8 @@
-
-
-export const submitForm = (formData, data, setdata, setLocalStrorage,id_counter, setid_counter) => {
-
-    
-
+// This funtion will Add the new Task details in the the data
+export const submitForm = (formData, data, setdata, setLocalStrorage, id_counter) => {
     console.log("Submission is In Progress");
-    let updatedFormData;
 
+    let updatedFormData;
     if (!data) {
         updatedFormData = [                   //collect formdata and adding ID based on tasklist length
             {
@@ -20,13 +16,9 @@ export const submitForm = (formData, data, setdata, setLocalStrorage,id_counter,
             }]
     }
 
-
     console.log("updatedFormData: ", updatedFormData)
-    
-    // localStorage.setItem("task_Details", JSON.stringify(updatedFormData))
-    setLocalStrorage(updatedFormData)
-    setdata(updatedFormData)
+    setLocalStrorage(updatedFormData)       //added in the local storage
+    setdata(updatedFormData)                //Added in th Context Api
     console.log("Sucessufully Form submitted")
     return updatedFormData
-
 }

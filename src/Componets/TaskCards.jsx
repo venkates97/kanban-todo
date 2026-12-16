@@ -1,19 +1,15 @@
-import React, { useState } from 'react'
-import { useContext } from 'react'
-import { todoContext } from '../contextApi/ContextAPI'
+import { useState } from 'react'
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import EditTaskButton from './EditTaskButton';
-import { showForm } from '../formFunction/showFormDialoge';
 import EditSharpIcon from '@mui/icons-material/EditSharp';
+import HighlightOffIcon from '@mui/icons-material/HighlightOff';
 
-export default function TaskCards({ todo, handleDelete, handleSaveTodo, id, selectedTask, setSelectedTask }) {
+export default function TaskCards({ todo, handleDelete, id, setSelectedTask }) {
 
-  const { deleteCard, getlocalData, setLocalStrorage, updateCard } = useContext(todoContext)
-  const [isEdit, setIsEdit] = useState(false)
+  // Use States
   const [todoTask, settodoTask] = useState(todo)
 
-
+  // Use Sortable for create drag element and sort element
   const {
     attributes,
     listeners,
@@ -23,75 +19,28 @@ export default function TaskCards({ todo, handleDelete, handleSaveTodo, id, sele
     isDragging,
   } = useSortable({ id });
 
-
+  // Style During the drag Event
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
     opacity: isDragging ? 0.5 : 1,
-    padding: '12px 16px',
     marginBottom: '8px',
     backgroundColor: '#ffffff',
-    // border: '1px solid #cbd5e1',
-    // borderRadius: '8px',
-    cursor: 'grab',
+    cursor: "grab",
   };
 
-  // console.log("toto Task: ", todoTask);
-
+  // When Edit button is clicked in the Card
+  // Selected task will pass to Dialog model and open
   const handleEditClick = (e) => {
     e.stopPropagation()
     console.log("edit button clicked")
     setSelectedTask(todo);
-    // showForm("editTaskWindow")
   };
 
-  const handleCloseModal = () => {
-    setSelectedTask(null);
-  };
-
+  // Delete the task card
   const handleDeleteFunction = () => {
     console.log("Delete Task card request initiated")
     handleDelete(todo.id)
-
-  }
-
-  const onChangeText = (e) => {
-    const { name, value } = e.target
-    console.log(name, value)
-    settodoTask({
-      ...todoTask, [name]: value
-    })
-
-  }
-
-  const handleEdit = (e) => {
-    setIsEdit(!isEdit)
-    console.log("tested from is edit", e.target.value);
-
-  }
-
-  const onKeyDownChange = (e) => {
-    if (e.key == "Enter") {
-
-      console.log("Save based on Enter Keydown condition")
-
-      handleSaveTodo(todoTask)
-
-    }
-  }
-
-  const handleEditButton = () => {
-    setIsEdit(!isEdit)
-  }
-
-  const handleSave = () => {
-    setIsEdit(!isEdit)
-    console.log("Save based on Save button clicked")
-    handleSaveTodo(todoTask)
-  }
-
-  const handleCancelButton = () => {
-    setIsEdit(!isEdit)
   }
 
   return (
@@ -102,83 +51,65 @@ export default function TaskCards({ todo, handleDelete, handleSaveTodo, id, sele
       {...listeners}
     >
       <div
-
         className='
-    w-full min-w-30
-    sm:text
-    '
-      >
+          w-full min-w-30
+          sm:text
+        '>
 
         {/* Display TodoCards */}
-
         <article
-          className="border-2 border-black bg-white  text-black shadow-[4px_4px_0_0,8px_8px_0_0] shadow-black"
-
-        >
+          className="
+            text-black 
+              shadow-[4px_4px_0_0,8px_8px_0_0] shadow-black border-2 border-black
+              ">
           <div className="bg-yellow-200 p-3 flex justify-between">
+
+            {/* Titile Bar */}
             <div className="flex items-center justify-between">
               <strong className="font-bold uppercase">{todoTask.taskName}</strong>
-
-
             </div>
 
             {/* Delete Button */}
-            <a
-              className="inline-flex items-center 
-            justify-center rounded-full border border-indigo-600 bg-indigo-600 p-1 
-            font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 
-            focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-hidden
-            px-2
-            "
-
-              onClick={handleDeleteFunction}
-            >
-              X
-            </a>
-
+            <HighlightOffIcon onClick={handleDeleteFunction}/>
           </div>
 
-          <div className={`${isEdit ? "bg-red-100" : null} border-t-2 border-black p-2`}>
+          <div className="border-t-2 border-black p-2">
 
+            {/* Task Name */}
             <h3
               className=" font-semibold"
-              onClick={handleEdit}
               name="taskName"
             >
               <span className='text-yellow-700  font-bold'>Task Name: </span>
               {todoTask.taskName}
             </h3>
 
+            {/* Task Status */}
             <p
               className="mt-2  text-pretty"
-              onClick={handleEdit}
               name="Status"
             >
               <span className='text-yellow-700 font-bold'>Status </span>: {todoTask.status}
             </p>
 
-
-            {/* Priorty edit  */}
-
+            {/* Task Priorty*/}
             <p
               className="mt-2  text-pretty"
-              onClick={handleEdit}
-              name="description"
+              name="Priorty"
             >
               <span className='text-yellow-700 font-bold'>Priority </span>: {todoTask.Priorty}
             </p>
 
-
+            {/* Task Description */}
             <p
               className="mt-2  text-pretty"
-              onClick={handleEdit}
               name="description"
             >
               <span className='text-yellow-700 font-bold'>Description: </span>{todoTask.description}
             </p>
 
+            {/* Edit Button */}
             <div className='flex justify-end pt-2 gap-2'>
-
               <EditSharpIcon fontSize="small" color='primary' onClick={handleEditClick} />
             </div>
 
