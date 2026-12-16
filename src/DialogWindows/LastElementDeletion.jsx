@@ -1,45 +1,42 @@
-import React, { useContext, useState } from 'react'
+import { useState } from 'react'
 import { validateLastDelete } from '../Validation/formValidation';
 import { closeForm } from '../formFunction/closeTaskFormDialouge';
-import { todoContext } from '../contextApi/ContextAPI';
 
+// This function/Dialoge Model willl open when the last elemet will be delete
 export default function LastElementDeletion({clearLocalStorage}) {
 
-    let verifyDelete;
-    // const {clearLocalStorage} = useContext(todoContext)
+    let verifyDelete;           //Use Input to verify the keyword
+    const [errorMessage, seterrorMessage] = useState(false)   //Show error message flag
 
-    const [errorMessage, seterrorMessage] = useState(false)
-
+    //Get the Input verificaton keyword from user
     const handleChangeInput = (e) => {
         console.log(e.target.value);
         verifyDelete = e.target.value;
     }
 
+    // Close the Dialoge Model
     const handleClose =() =>{
         closeForm("lastElementDelete")
     }
 
+    // Last Element delete / clear stroage verification  
     const handleSubmit = (e) => {
         e.preventDefault();
 
-        if (validateLastDelete(verifyDelete)) {
+        if (validateLastDelete(verifyDelete)) {         //Verify the keywords if all ok delete local strorage
             console.log("Clear the board");
             seterrorMessage(false)
             closeForm("lastElementDelete")
             clearLocalStorage();
             window.location.reload();
-
-
         } else {
-            seterrorMessage(true);
+            seterrorMessage(true);                          //Error message for wrong input 
             console.log("Please type [delete] keyword")
         }
-
     }
-
     return (
         <div>
-
+            {/* model for delete last element */}
             <dialog
                 closedby="any"
                 aria-labelledby="modalTitle"
@@ -49,11 +46,11 @@ export default function LastElementDeletion({clearLocalStorage}) {
             >
                 <h2 id="modalTitle" className="text-lg font-semibold text-gray-900">Delete Warning</h2>
                 <p id="modalDescription" className="mt-2 text-pretty text-gray-600">
-
                     You are deleteing the last Todo Task <br></br>
                     Please type "delete" to clear all todo task
                 </p>
 
+{/* form for getting the verfy inputs */}
                 <form action="submit">
                     <input
                         id="title"
@@ -63,15 +60,13 @@ export default function LastElementDeletion({clearLocalStorage}) {
                         placeholder="buy Sationery"
                         name="taskName"
                         onChange={handleChangeInput}
-
                         className="mt-1.5 bg-red-100 h-10 block w-full p-2 rounded-lg border-gray-300 text-lg text-gray-900 shadow-xs focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
                     />
-
                     {
                         errorMessage ? <p className='text-sm text-red-400'>Please type "delete"</p> : null
                     }
-
                     <div className="mt-6 flex justify-end gap-3">
+                        {/* cancel for deletion process */}
                         <button
                             type="button"
                             data-modal-close
@@ -80,6 +75,7 @@ export default function LastElementDeletion({clearLocalStorage}) {
                         >
                             Cancel
                         </button>
+                        {/* Submitioon button to delete */}
                         <button
                             type="submit"
                             data-modal-close

@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react'
+import { useContext, useState } from 'react'
 import { todoContext } from '../contextApi/ContextAPI';
 import { closeForm } from '../formFunction/closeTaskFormDialouge';
 import { submitForm } from '../formFunction/submitTaskForm';
@@ -8,17 +8,17 @@ function TaskForm({ }) {
 
     //  useContext will help to get required data and functions from contextApI
     const { setLocalStrorage, data, setdata, id_counter, setid_counter } = useContext(todoContext)
+
+    //Use States
     const [errorMessage, seterrorMessage] = useState(false)         // useStage for show Error Message controller tonggle
     const [formData, setformData] = useState({                      // useState which is helps to get the form live Inputs
         taskName: "",
         description: "",
         status: "new",
-        Priorty:"Low"
-        // id: count
+        Priorty: "Low"
     })
 
-
-
+    // When submit the new task 
     const handleFormSubmit = (e) => {                               // This Fuction will handle the form submission
         e.preventDefault()                                          //prevent form from closing
         if (!validateTaskName(formData)) {                          //Validate the Task Name/Title should be there
@@ -30,6 +30,12 @@ function TaskForm({ }) {
         //After validations Form will be submitted
         const handlereturn = submitForm(formData, data, setdata, setLocalStrorage, id_counter, setid_counter);
         console.log("Submission is process is ended", handlereturn);
+        setformData({
+            "taskName": "",
+            "description":"",
+            "status":"new",
+            "Priorty":"Low"
+        })
         handleClose(); //Close the Form after submisstion and stored in local storage and updated Context api
     }
 
@@ -56,14 +62,20 @@ function TaskForm({ }) {
                 id="addTaskWindow"
                 className="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl bg-white p-6 shadow-xl backdrop:bg-black/50"
             >
+                {/* This form will gather the task Details */}
                 <form method="dialog">
                     <div className="flex items-start justify-between gap-4">
                         <div>
-                            <h2 id="modalTitle" className="text-lg font-semibold text-gray-900">Create New Todo Task</h2>
+                            <h2
+                                id="modalTitle"
+                                className="text-lg font-semibold text-gray-900
+                            ">Create New Todo Task</h2>
                             <p id="modalDescription" className="mt-1 text-lg text-gray-600">
                                 Please Fill All the fields
                             </p>
                         </div>
+
+                        {/* Close / Cancel the task creating */}
                         <button
                             type="button"
                             data-modal-close
@@ -89,6 +101,8 @@ function TaskForm({ }) {
                         </button>
                     </div>
                     <div className="mt-5 space-y-4">
+
+                        {/* Get Task Name */}
                         <div>
                             <label htmlFor="title" className="block text-lg font-medium text-gray-900"
                             >Todo Taks Title</label
@@ -104,15 +118,18 @@ function TaskForm({ }) {
                                 value={formData.taskName}
                                 className="mt-1.5 bg-green-100 h-10 block w-full  rounded-lg border-gray-300 text-lg text-gray-900 shadow-xs focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
                             />
-
+                            {/* Error Validataion */}
                             {
                                 errorMessage ? <p className='text-sm text-red-400'>Please Add Task Name to create Task</p> : null
                             }
 
                         </div>
-                        <label htmlFor="Description">
-                            <span className="text-lg font-medium text-gray-700"> Notes </span>
 
+                        {/* Get description */}
+                        <div>
+                            <label htmlFor="Description">
+                                <span className="text-lg font-medium text-gray-700"> Description </span>
+                            </label>
                             <textarea
                                 id="Description"
                                 name="description"
@@ -120,11 +137,10 @@ function TaskForm({ }) {
                                 rows="4"
                                 onChange={handleChangeInput}
                                 value={formData.description}
-
-
                             ></textarea>
-                        </label>
+                        </div>
 
+                        {/* Get task_Status */}
                         <div>
                             <label htmlFor="invite-role" className="block text-lg font-medium text-gray-900">Status</label>
                             <select
@@ -132,7 +148,7 @@ function TaskForm({ }) {
                                 name='status'
                                 className="mt-1.5 block w-full rounded-lg border-gray-300 text-lg text-gray-900 shadow-xs focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
                                 onChange={handleChangeInput}
-                                // value={formData.status}
+                            // value={formData.status}
 
                             >
                                 <option value="new" defaultValue>New</option>
@@ -140,26 +156,29 @@ function TaskForm({ }) {
                                 <option value="Done">Done</option>
                             </select>
 
-                             <label htmlFor="invite-role" className="block text-lg font-medium text-gray-900">Status</label>
-                            <select
-                                id="task_Priorty"
-                                name='Priorty'
-                                className="mt-1.5 block w-full rounded-lg border-gray-300 text-lg text-gray-900 shadow-xs focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
-                                onChange={handleChangeInput}
-                                // value={formData.status}
+                            {/* Get task Priority */}
+                            <div>
+                                <label
+                                    htmlFor="invite-role"
+                                    className="block text-lg font-medium text-gray-900">Priorty</label>
+                                <select
+                                    id="task_Priorty"
+                                    name='Priorty'
+                                    className="mt-1.5 block w-full rounded-lg border-gray-300 text-lg text-gray-900 shadow-xs focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                                    onChange={handleChangeInput}
+                                    value={formData.Priorty}
 
-                            >
-                                <option value="Low" defaultValue>Low</option>
-                                <option value="Medium" >Medium</option>
-                                <option value="High">High</option>
-                            </select>
-
-
-
-
+                                >
+                                    <option value="Low" defaultValue>Low</option>
+                                    <option value="Medium" >Medium</option>
+                                    <option value="High">High</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
+
                     <div className="mt-6 flex justify-end gap-3">
+                        {/* Cancel Button to close form */}
                         <button
                             type="button"
                             data-modal-close
@@ -169,6 +188,8 @@ function TaskForm({ }) {
                         >
                             Cancel
                         </button>
+
+                        {/* Submit Button to create task */}
                         <button
                             type="submit"
                             className="rounded-lg bg-indigo-600 px-3.5 py-2 text-lg font-medium text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-50"
@@ -176,8 +197,6 @@ function TaskForm({ }) {
                         >
                             Create Task
                         </button>
-
-
                     </div>
                 </form>
             </dialog>
