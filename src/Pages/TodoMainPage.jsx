@@ -117,40 +117,7 @@ export default function TodoMainPage() {
     }
   }
 
-  const handleDragEnd = (event) => {
-    const { active, over } = event;
-    if (!over || active.id === over.id) return;
-
-
-    // if (event.canceled) return;
-
-    console.log("Target: ", over)
-    console.log("source :", active.id)
-
-    let updatedData = data.map((task) => {
-      if (task.id == active.id) {
-        return { ...task, status: over.id }
-      } else {
-        return task
-      }
-    })
-
-    setdata(updatedData)
-    setLocalStrorage(updatedData);
-    console.log("targetTask: ", data);
-
-
-
-
-
-
-    setdata((items) => {
-      const oldIndex = items.findIndex((t) => t.id === active.id);
-      const newIndex = items.findIndex((t) => t.id === over.id);
-      return arrayMove(items, oldIndex, newIndex);
-    });
-  };
-
+ 
   useEffect(() => {
     // Helps data will collect from the local storage
     getLocalStroageData()
