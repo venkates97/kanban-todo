@@ -12,7 +12,7 @@ export default function () {
         //   Header Componet with Heading Text and Add Task button 
 
         <div>
-            <div className='bg-amber-100 p-3 flex justify-between h-15'>
+            <div className='bg-amber-100 p-3 flex justify-between h-20 min-w-120'>
                 <h1 className="text-xl p-1 font-bold text-gray-900 ">
                     Welcome to Personilized Kanban
                     <strong className="text-indigo-600"> Kanban Todo  </strong>

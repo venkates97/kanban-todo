@@ -1,6 +1,4 @@
-import React from 'react'
 import { showForm } from '../formFunction/showFormDialoge'
-import TaskForm from '../DialogWindows/TaskForm';
 
 function AddTaskButton() {
 
@@ -18,7 +16,7 @@ function AddTaskButton() {
       text-lg  font-bold text-white shadow-sm transition-colors 
       hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-indigo-200 
       focus-visible:outline-hidden
-      p-3  h-10
+      p-8  h-10
       "
       onClick={handleClick}
       >
