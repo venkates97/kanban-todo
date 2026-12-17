@@ -59,9 +59,9 @@ export default function TaskCards({ todo, handleDelete, id, setSelectedTask }) {
         {/* Display TodoCards */}
         <article
           className="
-            text-black 
-              shadow-[4px_4px_0_0,8px_8px_0_0] shadow-black border-2 border-black
+          border-1 border-gray-200 shadow-gray-400 shadow-md
               ">
+
           <div className="bg-yellow-200 p-3 flex justify-between">
 
             {/* Titile Bar */}

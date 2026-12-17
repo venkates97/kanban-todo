@@ -19,7 +19,7 @@ export default function TodoStatusColum({ state, data, handleSaveTodoTask, id, h
 
     // dropZone Style
     const style = {
-        backgroundColor: isOver ? '#f1f5f9' : '#f8fafc',
+        backgroundColor: isOver ? '#f1f5f9' : 'white',
         padding: '16px',
         borderRadius: '8px',
         minHeight: '300px',
